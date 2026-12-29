@@ -64,6 +64,6 @@ Component preservation can retain stray fragments. It cannot separate already fu
 
 Remeshing precedes decimation and UV unwrapping. Color, metallic and roughness come from the original PBR voxels and decoder mesh. Normals and ambient occlusion use the dense remesh. The GLB embeds sRGB base color, tangent-space +Y normals and a linear ORM map with occlusion in red, roughness in green and metallic in blue.
 
-For a new scale and base pivot, run `assetgen.py fit in.glb out.glb --height-cm 88`. Use `--largest-cm` for the longest dimension or `--anchor center` for a centered pivot. The tool expects a single root and packed float32 positions as exported by ComfyUI. It adjusts root transforms and preserves the binary payload.
+For a new scale and base pivot, run `uv run assetgen fit in.glb out.glb --height-cm 88`. Use `--largest-cm` for the longest dimension or `--anchor center` for a centered pivot. The tool expects a single root and packed float32 positions as exported by ComfyUI. It adjusts root transforms and preserves the binary payload.
 
 Import the GLB with Blender's glTF importer. For Unreal Interchange, use the fitted GLB if scale and floor pivot matter. [The import script](../integrations/ue_import.py) reads a job from `ASSETGEN_IMPORT_JOB`. Use a fresh destination. Setting `"replace_existing": true` on an item explicitly allows deletion and replacement of conflicting assets.
