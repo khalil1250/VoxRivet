@@ -1,0 +1,22 @@
+[
+  ["bunny", "animal", 643911, "bunny.png"],
+  ["sana", "human", 582012, "sana.png"],
+  ["cup", "hollow", 56, "cup.png"],
+  ["fern", "vegetation", 54490, "fern.png"],
+  ["city_bus", "vehicle", 53824, "city_bus.png"],
+  ["cave_cyclops", "monster", 54120, "cave_cyclops.png"],
+  ["chair", "furniture", 56, "chair.png"],
+  ["factory_arm", "mechanical", 53898, "factory_arm.png"],
+  ["lamp", "fine", 56, "lamp.png"],
+  ["leo", "human", 582043, "leo.png"],
+  ["bengal", "animal", 643315, "bengal.png"],
+  ["mei", "human", 582074, "mei.png"],
+  ["zebra", "animal", 582167, "zebra.png"],
+  ["marsh_troll", "monster", 53158, "marsh_troll.png"],
+  ["cement_truck", "vehicle", 54786, "cement_truck.png"],
+  ["desk_fan", "mechanical", 54416, "desk_fan.png"],
+  ["sunflower", "vegetation", 53528, "sunflower.png"],
+  ["table", "furniture", 56, "table.png"],
+  ["washbasin", "hollow", 56, "washbasin.png"],
+  ["sword", "fine", 56, "sword.png"]
+]
