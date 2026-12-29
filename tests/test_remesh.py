@@ -151,8 +151,11 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(sorted(counts.values()), [2] * 7 + [3, 3])
 
     def test_batch_dialog(self):
-        import tkinter as tk
-        from tkinter import ttk
+        try:
+            import tkinter as tk
+            from tkinter import ttk
+        except ImportError as exc:
+            self.skipTest(str(exc))
 
         try:
             parent = tk.Tk()

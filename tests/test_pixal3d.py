@@ -126,8 +126,11 @@ class MultiView(unittest.TestCase):
             self.assertEqual(len(list((self.root / "test").rglob("*.glb"))), 4)
 
     def test_picker(self):
-        import tkinter as tk
-        from tkinter import ttk
+        try:
+            import tkinter as tk
+            from tkinter import ttk
+        except ImportError as exc:
+            self.skipTest(str(exc))
 
         try:
             root = tk.Tk()

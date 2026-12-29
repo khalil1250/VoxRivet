@@ -6,49 +6,69 @@ changes your normal ComfyUI setup. Model files are read from the shared model st
 private folder for the weights this project added (the TRELLIS.2 files). One server runs per stage
 and the context manager kills its whole process tree on exit, so VRAM is clean between stages.
 
-Paths come from the environment when set, otherwise from the ComfyUI Desktop layout:
-  COMFYUI_ROOT    folder with main.py and .venv   (default %LOCALAPPDATA%/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI)
-  COMFYUI_MODELS  shared model store              (default %LOCALAPPDATA%/Comfy-Desktop/ComfyUI-Shared/models)
-  ASSETGEN_TOOLS  private folder for weights/logs (default %LOCALAPPDATA%/AssetGen)
-  ASSETGEN_MODELS override the private weight store
-  COMFYUI_PORT    private port                    (default 8199)
+See docs/setup.md for platform defaults and environment overrides.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import shutil
+import signal
 import socket
 import subprocess
+import sys
 import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from contextlib import suppress
 from pathlib import Path
 
-LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
-COMFY_ROOT = Path(
-    os.environ.get("COMFYUI_ROOT", LOCAL / "Comfy-Desktop" / "ComfyUI-Installs" / "ComfyUI" / "ComfyUI")
-)
-PYTHON = COMFY_ROOT / ".venv" / "Scripts" / "python.exe"
-SHARED_MODELS = Path(
-    os.environ.get("COMFYUI_MODELS", LOCAL / "Comfy-Desktop" / "ComfyUI-Shared" / "models")
-)
-TOOLS = Path(os.getenv("ASSETGEN_TOOLS") or os.getenv("FORCAFE_TOOLS") or LOCAL / "AssetGen")
+
+def default_paths(platform, home, env):
+    if platform == "win32":
+        local = Path(env.get("LOCALAPPDATA") or home / "AppData/Local")
+        desktop = local / "Comfy-Desktop"
+        root = desktop / "ComfyUI-Installs/ComfyUI/ComfyUI"
+        models = desktop / "ComfyUI-Shared/models"
+        interpreter = ".venv/Scripts/python.exe"
+    else:
+        local = (
+            home / "Library/Application Support"
+            if platform == "darwin"
+            else Path(env.get("XDG_DATA_HOME") or home / ".local/share")
+        )
+        root = home / "ComfyUI"
+        models = None
+        interpreter = ".venv/bin/python"
+    root = Path(env.get("COMFYUI_ROOT") or root).expanduser().resolve()
+    # Resolving a POSIX venv's python symlink would bypass its site-packages.
+    python = Path(env.get("COMFYUI_PYTHON") or root / interpreter).expanduser().absolute()
+    shared = Path(env.get("COMFYUI_MODELS") or models or root / "models").expanduser().resolve()
+    return local, root, python, shared
+
+
+LOCAL, COMFY_ROOT, PYTHON, SHARED_MODELS = default_paths(sys.platform, Path.home(), os.environ)
+TOOLS = Path(
+    os.getenv("ASSETGEN_TOOLS") or os.getenv("FORCAFE_TOOLS") or LOCAL / "AssetGen"
+).expanduser()
 # Reuse existing installations without moving multi-gigabyte checkpoints.
 legacy_models = LOCAL / "ForCafeTools/comfy-models"
 default_models = TOOLS / "comfy-models"
 if not default_models.exists() and legacy_models.is_dir() and TOOLS == LOCAL / "AssetGen":
     default_models = legacy_models
-PRIVATE_MODELS = Path(os.getenv("ASSETGEN_MODELS") or os.getenv("FORCAFE_MODELS") or default_models)
+PRIVATE_MODELS = (
+    Path(os.getenv("ASSETGEN_MODELS") or os.getenv("FORCAFE_MODELS") or default_models)
+    .expanduser()
+    .resolve()
+)
 EXTENSIONS = Path(__file__).resolve().parents[1] / "comfy_nodes"
 PORT = int(os.environ.get("COMFYUI_PORT", "8199"))
 #: Model folders the private weights live in. They are added to the shared store's search paths.
 PRIVATE_FOLDERS = ("diffusion_models", "clip_vision", "vae", "background_removal")
-CREATE_NO_WINDOW = 0x08000000
-CREATE_NEW_PROCESS_GROUP = 0x00000200
 
 
 def prepare_private_folders(tools: Path) -> Path:
@@ -75,6 +95,8 @@ class GpuSampler(threading.Thread):
         self._halt = threading.Event()
 
     def run(self) -> None:
+        if not shutil.which("nvidia-smi"):
+            return
         while not self._halt.is_set():
             try:
                 out = subprocess.run(
@@ -132,8 +154,10 @@ class ComfyServer:
         self.stop()
 
     def start(self, ready_timeout: float = 240.0) -> None:
-        if not PYTHON.exists():
-            raise RuntimeError(f"ComfyUI's Python was not found at {PYTHON}. Set COMFYUI_ROOT.")
+        if not (COMFY_ROOT / "main.py").is_file():
+            raise RuntimeError(f"Missing main.py in {COMFY_ROOT}. Set COMFYUI_ROOT.")
+        if not PYTHON.is_file():
+            raise RuntimeError(f"ComfyUI's Python was not found at {PYTHON}. Set COMFYUI_PYTHON.")
         # A server we stopped a moment ago can hold the port for a few seconds. Wait for it, and only refuse when
         # something else keeps it, because that is somebody else's server and not ours to touch.
         release_deadline = time.monotonic() + 60.0
@@ -180,6 +204,12 @@ class ComfyServer:
         env.setdefault("NUMBA_CACHE_DIR", str(self.tools / "numba-cache"))
         if self.offline:
             env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+        if sys.platform == "darwin":
+            env.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+        if os.name == "nt":
+            launch = {"creationflags": subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP}
+        else:
+            launch = {"start_new_session": True}
         # Popen inherits the file handles, so the parent can close its copies immediately.
         with self.out_path.open("ab") as stdout, self.err_path.open("ab") as stderr:
             self.proc = subprocess.Popen(
@@ -188,7 +218,7 @@ class ComfyServer:
                 stdout=stdout,
                 stderr=stderr,
                 env=env,
-                creationflags=CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP,
+                **launch,
             )
         deadline = time.monotonic() + ready_timeout
         while time.monotonic() < deadline:
@@ -205,7 +235,12 @@ class ComfyServer:
     def stop(self) -> None:
         self.gpu.stop()
         if self.proc is not None and self.proc.poll() is None:
-            subprocess.run(["taskkill", "/PID", str(self.proc.pid), "/T", "/F"], capture_output=True)
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/PID", str(self.proc.pid), "/T", "/F"], capture_output=True)
+            else:
+                # Only this server and its workers belong to the new session.
+                with suppress(ProcessLookupError):
+                    os.killpg(self.proc.pid, signal.SIGKILL)
             try:
                 self.proc.wait(timeout=30)
             except subprocess.TimeoutExpired:

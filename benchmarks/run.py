@@ -190,6 +190,9 @@ def variant(server, meta, label, params):
 
 
 def wait_for_gpu(required_mib):
+    if not shutil.which("nvidia-smi"):
+        print("nvidia-smi unavailable, skipping the free VRAM check.", flush=True)
+        return
     while True:
         free = int(
             subprocess.check_output(

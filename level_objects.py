@@ -91,8 +91,6 @@ def read_catalog(path):
 @contextmanager
 def single_writer(folder):
     """OS releases the lock even when the process stops during a render."""
-    import msvcrt
-
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "pipeline.lock").open("a+b") as lock:
         if not lock.tell():
@@ -100,14 +98,18 @@ def single_writer(folder):
             lock.flush()
         lock.seek(0)
         try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            if os.name == "nt":
+                import msvcrt
+
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             raise RuntimeError(f"Another level-object pipeline is using {folder}") from None
-        try:
-            yield
-        finally:
-            lock.seek(0)
-            msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+        # Closing the descriptor releases the lock on both platforms.
+        yield
 
 
 def save(path, value):
@@ -245,11 +247,16 @@ class Batch:
 
 @contextmanager
 def running_server(tag):
-    import psutil
-
     from assetgen.comfy_driver import ComfyServer
 
     server = ComfyServer(tag, tools=ROOT / "Saved/LevelObjectRuntime")
+    if os.name != "nt":
+        with server:
+            yield server
+        return
+
+    import psutil
+
     try:
         server.start()
         yield server
