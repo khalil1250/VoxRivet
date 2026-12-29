@@ -1,0 +1,9 @@
+# CPU tests and static checks. Use ComfyUI's own environment for inference.
+numpy>=1.26
+scipy>=1.11
+numba>=0.60
+Pillow>=10
+trimesh>=4
+safetensors>=0.4
+psutil>=5.9
+ruff==0.17.8
