@@ -1,0 +1,35 @@
+# Local project data and machine-specific settings
+/level_objects.json
+*.local.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Runtime data and generated assets
+/Saved/
+/outputs/
+/benchmark/
+/runtime/
+/models/
+*.glb
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.log
+*.part
+*.tmp
+# Development environments
+.venv/
+__pycache__/
+*.py[cod]
+*.nb[ci]
+.ruff_cache/
+.pytest_cache/
+.coverage
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
