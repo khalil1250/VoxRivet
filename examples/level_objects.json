@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "locations": {
+    "studio": {
+      "map": "Example",
+      "area": "Studio"
+    }
+  },
+  "objects": [
+    {
+      "id": "chair",
+      "name": "Bentwood chair",
+      "kind": "furniture",
+      "locations": [
+        "studio"
+      ],
+      "description": "A walnut chair with a round seat and a curved open back.",
+      "image_prompt": "A walnut chair with a round seat and a curved open back. Three-quarter view against a plain gray background, soft light, full silhouette with clear margins.",
+      "image": {
+        "width": 1024,
+        "height": 1024,
+        "steps": 8
+      },
+      "trellis2": {
+        "prompt": "Show the gaps between all four legs.",
+        "seed": 56,
+        "upsample": 1536,
+        "faces": 32000,
+        "texture": 2048,
+        "normal": 1024,
+        "ao": 512,
+        "largest_cm": 88
+      }
+    },
+    {
+      "id": "cup",
+      "name": "Tea cup",
+      "kind": "hollow",
+      "locations": [
+        "studio"
+      ],
+      "description": "A porcelain tea cup with a loop handle.",
+      "image_prompt": "A porcelain tea cup with a loop handle. Three-quarter view against a plain gray background, soft light, full silhouette with clear margins.",
+      "image": {
+        "width": 1024,
+        "height": 1024,
+        "steps": 8
+      },
+      "trellis2": {
+        "prompt": "Show the inside of the cup and the opening in the handle.",
+        "seed": 56,
+        "upsample": 1536,
+        "faces": 32000,
+        "texture": 2048,
+        "normal": 1024,
+        "ao": 512,
+        "largest_cm": 14
+      }
+    },
+    {
+      "id": "artist",
+      "name": "Studio artist",
+      "kind": "human",
+      "locations": [
+        "studio"
+      ],
+      "description": "An adult artist wearing a blue apron and work boots.",
+      "image_prompt": "An adult artist wearing a blue apron and work boots. Three-quarter view against a plain gray background, soft light, full silhouette with clear margins.",
+      "image": {
+        "width": 1024,
+        "height": 1024,
+        "steps": 8
+      },
+      "trellis2": {
+        "prompt": "Show the full figure with arms slightly apart.",
+        "seed": 56,
+        "upsample": 1536,
+        "faces": 32000,
+        "texture": 2048,
+        "normal": 1024,
+        "ao": 512,
+        "largest_cm": 175
+      }
+    }
+  ]
+}
