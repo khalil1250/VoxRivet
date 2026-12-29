@@ -4,7 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
-CONFIG = Path(__file__).resolve().parents[1] / "config/remesh.json"
+from assetgen import DATA
+
+CONFIG = DATA / "config/remesh.json"
 MODES = ("solid", "udf")
 # default, minimum, maximum, description (native units)
 FIELDS = {

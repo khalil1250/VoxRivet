@@ -1,3 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assetgen-comfy"
+version = "0.1.0"
+description = "Local image-to-GLB generation and mesh inspection with ComfyUI"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "numpy>=1.26",
+    "Pillow>=10",
+    "scipy>=1.11",
+    "numba>=0.60",
+    "trimesh>=4",
+    "safetensors>=0.4",
+    "psutil>=5.9",
+]
+
+[project.scripts]
+assetgen = "assetgen.cli:main"
+
+[tool.setuptools]
+packages = ["assetgen", "assetgen.config", "assetgen.examples", "comfy_nodes.assetgen_nodes"]
+
+[tool.setuptools.package-dir]
+"assetgen.config" = "config"
+"assetgen.examples" = "examples"
+
+[tool.setuptools.package-data]
+"assetgen.config" = ["*.json"]
+"assetgen.examples" = ["subjects.json"]
+
 [tool.ruff]
 target-version = "py311"
 line-length = 105

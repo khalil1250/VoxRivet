@@ -10,7 +10,7 @@ from __future__ import annotations
 from assetgen import settings
 from assetgen.comfy_driver import node
 
-# Pixal3D and Z-Image use the shared store. DownloadTrellisModels.ps1 supplies the TRELLIS.2 files.
+# Pixal3D and Z-Image use the shared store. The download command supplies the TRELLIS.2 files.
 Z_UNET, Z_TEXT, Z_VAE = "z_image_turbo_bf16.safetensors", "qwen_3_4b.safetensors", "ae.safetensors"
 TRELLIS_UNET = "trellis_2_int8_convrot.safetensors"
 PIXAL_UNET = "pixal3d_multiview_int8_convrot.safetensors"

@@ -12,10 +12,12 @@
 /references/
 /inputs/
 /input.png
+/bunny-preview.png
 /benchmark/
 /runtime/
 /models/
 *.glb
+!examples/bunny.glb
 *.safetensors
 *.ckpt
 *.pt
@@ -25,6 +27,9 @@
 *.tmp
 # Development environments
 .venv/
+*.egg-info/
+/build/
+/dist/
 __pycache__/
 *.py[cod]
 *.nb[ci]

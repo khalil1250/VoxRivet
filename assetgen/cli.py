@@ -2,7 +2,7 @@
 
 Use concepts for Z-Image-Turbo, model for single-image TRELLIS.2, or pixal3d for
 multiple views. The info, fit and preview commands work on existing GLBs.
-Run assetgen.py COMMAND --help for options.
+Run assetgen COMMAND --help for options.
 """
 
 from __future__ import annotations
@@ -16,14 +16,13 @@ import time
 from pathlib import Path
 from uuid import uuid4
 
-from assetgen import glb, graphs, pixal3d, settings
+from assetgen import DATA, glb, graphs, pixal3d, settings
 from assetgen.comfy_driver import ComfyServer
-
-HERE = Path(__file__).resolve().parents[1]
+from assetgen.download import command_download
 
 
 def load_subjects(path: Path | None) -> dict:
-    return json.loads((path or HERE / "examples/subjects.json").read_text(encoding="utf-8"))
+    return json.loads((path or DATA / "examples/subjects.json").read_text(encoding="utf-8"))
 
 
 def command_concepts(args: argparse.Namespace) -> int:
@@ -301,6 +300,12 @@ def main() -> int:
     )
     parser.add_argument("--subjects-file", type=Path, default=None, help="alternative subjects.json")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    download = sub.add_parser("download", help="Download and verify the five TRELLIS.2 weights")
+    download.add_argument(
+        "--check", action="store_true", help="Verify existing files without downloading"
+    )
+    download.set_defaults(handler=command_download)
 
     concepts = sub.add_parser("concepts")
     concepts.add_argument("--out", type=Path, required=True)

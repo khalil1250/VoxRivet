@@ -78,7 +78,7 @@ def pick(args):
         if path:
             fields[key].set(path)
 
-    defaults = {"name": "model", "out": Path(__file__).resolve().parent.parent / "outputs"}
+    defaults = {"name": "model", "out": Path.cwd() / "outputs"}
     labels = dict(
         front="Front",
         left="Left profile",
