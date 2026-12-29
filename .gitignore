@@ -9,6 +9,9 @@
 # Runtime data and generated assets
 /Saved/
 /outputs/
+/references/
+/inputs/
+/input.png
 /benchmark/
 /runtime/
 /models/
