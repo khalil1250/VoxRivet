@@ -1,0 +1,66 @@
+{
+  "_note": "Example prompts for single-object concept generation. Dimensions are in centimeters.",
+  "framing": "isolated on a plain neutral light grey seamless studio background, soft even diffuse lighting with no hard cast shadow, the whole object fully visible and centered with empty margin around it, three-quarter front view, sharp focus, realistic materials, no text, no watermark, no logo",
+  "trellis2": {
+    "chair": {
+      "category": "furniture"
+    },
+    "table": {
+      "category": "furniture"
+    },
+    "lamp": {
+      "category": "fine"
+    },
+    "cup": {
+      "category": "hollow"
+    },
+    "sword": {
+      "category": "fine"
+    },
+    "bell": {
+      "category": "mechanical"
+    },
+    "window": {
+      "category": "moving"
+    }
+  },
+  "sizes": {
+    "lamp": [
+      768,
+      1280
+    ]
+  },
+  "real_size_cm": {
+    "chair": {
+      "height": 88
+    },
+    "table": {
+      "height": 74
+    },
+    "lamp": {
+      "height": 330
+    },
+    "cup": {
+      "largest": 15
+    },
+    "bell": {
+      "largest": 10
+    },
+    "sword": {
+      "largest": 62,
+      "upright": true
+    },
+    "window": {
+      "height": 300
+    }
+  },
+  "subjects": {
+    "chair": "A single Parisian bentwood cafe chair from 1900, dark stained walnut frame made of smooth continuous curved Art Nouveau lines, a round back loop, a round burgundy velvet cushioned seat, small patinated brass caps on the feet, lightly worn varnish",
+    "table": "A single small round cafe table, white marble top with soft grey veining, an ornate cast iron pedestal base with Art Nouveau floral scrollwork in dark green-black paint worn at the edges, three splayed feet",
+    "lamp": "A single ornate Belle Epoque street lamp seen from a distance, small in the frame with generous empty space above and below, the entire lamp post visible from its decorative cast iron base up to the lantern, a hexagonal glass lantern glowing warm amber, a patinated brass crown and dark wrought iron Art Nouveau curls",
+    "cup": "A single porcelain coffee cup on its saucer, cream white glaze with a delicate muted blue floral pattern, a crack repaired with a fine gold seam, a gilded rim, slightly worn",
+    "sword": "An original ceremonial sword that was once a chef's knife, a refined narrow steel blade with a faint cool blue glow along the edge, a kitchen-knife style handle of polished walnut with a repaired porcelain inlay, an ornate Art Nouveau guard of patinated brass in curling floral shapes, shown diagonally",
+    "bell": "A single small brass counter service bell, a polished patinated brass domed cap on a short round base, a small push button on top, fine Art Nouveau engraving around the base, slightly worn",
+    "window": "A single tall French window with a small wrought iron balcony railing in the Haussmann style, cream limestone surround with a carved keystone, dark blue-grey shutters folded open, flat front elevation as a modular facade piece"
+  }
+}

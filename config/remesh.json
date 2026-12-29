@@ -1,0 +1,66 @@
+{
+  "presets": {
+    "solid-512": { "mode": "solid", "remesh": 512 },
+    "solid-384": { "mode": "solid", "remesh": 384 },
+    "udf": { "mode": "udf", "remesh": 512 },
+    "custom": {},
+    "preview": {
+      "upsample": 1024,
+      "remesh": 256,
+      "faces": 12000,
+      "texture": 1024,
+      "normal": 512,
+      "ao": 512,
+      "padding": 3,
+      "validate": true
+    },
+    "game-ready": {
+      "upsample": 1024,
+      "remesh": 384,
+      "faces": 28000,
+      "texture": 2048,
+      "normal": 1024,
+      "ao": 512,
+      "padding": 4,
+      "validate": true
+    },
+    "high-quality": {
+      "upsample": 1280,
+      "remesh": 512,
+      "faces": 60000,
+      "texture": 4096,
+      "normal": 2048,
+      "ao": 1024,
+      "padding": 8,
+      "validate": true
+    },
+    "animation-ready": {
+      "mode": "auto",
+      "upsample": 1024,
+      "remesh": 384,
+      "faces": 28000,
+      "texture": 2048,
+      "normal": 1024,
+      "ao": 512,
+      "padding": 4,
+      "validate": true
+    }
+  },
+  "auto": {
+    "human": "solid",
+    "animal": "solid",
+    "monster": "solid",
+    "fantasy": "udf",
+    "rock": "udf",
+    "furniture": "udf",
+    "mechanical": "udf",
+    "vehicle": "udf",
+    "vegetation": "udf",
+    "cloth": "udf",
+    "fine": "udf",
+    "hollow": "udf",
+    "moving": "udf"
+  },
+  "auto_resolution": { "human": 384, "animal": 384, "monster": 512 },
+  "validated_solid": ["human", "animal", "monster"]
+}
