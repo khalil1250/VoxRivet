@@ -1,0 +1,27 @@
+name: Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -X utf8 -m unittest discover -v
+      - run: |
+          node --check benchmarks/viewer/viewer.js
+          node --check benchmarks/viewer/contact_sheets.cjs
+          node --check tests/test_viewer.cjs
