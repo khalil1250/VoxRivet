@@ -17,7 +17,7 @@ class PipelineTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.folder = Path(tmp.name)
+        self.folder = Path(tmp.name).resolve()
 
     def test_isolated_benchmark(self):
         with patch.object(run, "ROOT", self.folder):
