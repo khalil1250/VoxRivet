@@ -1,6 +1,7 @@
 # VoxRivet
 
 **Turn reference images into textured GLBs and check the mesh before you import it.** VoxRivet runs TRELLIS.2 and Pixal3D through a local ComfyUI installation. Its `assetgen` CLI processes whole catalogs, sets a triangle budget per object and resumes interrupted batches.
+
 Remark : All assets presented were evaluated on the first generation/try. Do not hesitate to generate assets multiple times from the same image.
 
 [Quick start](#quick-start) · [Generate a model](#generate-a-model) · [Visual benchmark](#visual-benchmark) · [Settings](docs/settings.md) · [MIT license](LICENSE)
