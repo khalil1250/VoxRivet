@@ -104,8 +104,10 @@ Click a sheet for the full-size comparison. Each row starts with the reference i
 
 ## Development
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and pull requests. Use [GitHub Issues](https://github.com/khalil1250/VoxRivet/issues) to report bugs or suggest changes. Follow [SECURITY.md](SECURITY.md) to report vulnerabilities privately.
+
 ```sh
-uv run python -X utf8 -m unittest discover -v
+uv run --locked python -X utf8 -m unittest discover -v
 uvx ruff@0.17.8 check .
 uvx ruff@0.17.8 format --check .
 ```
