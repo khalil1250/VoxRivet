@@ -47,28 +47,34 @@ span{padding:7px 10px;font-size:14px;font-variant-numeric:tabular-nums;backgroun
 small{font-size:13px;font-weight:400;color:#445856}header small{letter-spacing:1.6px}
 </style><main><header><h1>TRELLIS.2 &nbsp; / &nbsp; Surface comparison</h1><small>BLENDER &nbsp; · &nbsp; CYCLES &nbsp; / &nbsp; 28,000 TARGET TRIANGLES</small></header>
 <section><div>Reference</div><div>A &nbsp; UDF 512</div><div>B &nbsp; UDF 384</div><div>C &nbsp; Solid 384</div><div>D &nbsp; Solid 512</div></section>`;
-function imageData(relative) {
-  return "data:image/png;base64," + fs.readFileSync(path.join(root, relative)).toString("base64");
+function imageData(relative, base = root) {
+  return "data:image/png;base64," + fs.readFileSync(path.join(base, relative)).toString("base64");
 }
 
 // Keep the README comparison tied to the same renders and reports as the full sheets.
 async function overview(page) {
-  const cards = [["", "Input image"], ["A", "UDF 512"], ["D", "Solid 512"]].map(([key, title]) => {
-    const dir = path.join(root, "bunny", key);
-    const src = imageData(path.join("bunny", key, key ? "front.png" : "reference.png"));
-    let caption = "Single view";
-    if (key) {
-      const report = JSON.parse(fs.readFileSync(path.join(dir, "report.json"), "utf8"));
-      caption = report.exported.non_manifold_edges.toLocaleString("en-US") + " non-manifold edges";
-    }
+  const report = (key) => JSON.parse(fs.readFileSync(path.join(root, "bunny", key, "report.json"), "utf8"));
+  const udf = report("A"), solid = report("D");
+  if (udf.source_sha256 !== solid.source_sha256) throw Error("Bunny exports use different sources");
+  // The archived raw render belongs only to the original decoder cache.
+  const rawSource = "831067d2d4d86456b53eea30646f539acb06ec6e8a4f5b57035adde0c9553370";
+  const panels = [["Input image", imageData("bunny/reference.png")]];
+  if (udf.source_sha256 === rawSource)
+    panels.push(["Raw TRELLIS.2", imageData("bunny-raw.png", output), udf.before]);
+  panels.push(["UDF 512", imageData("bunny/A/front.png"), udf.exported]);
+  panels.push(["Solid 512", imageData("bunny/D/front.png"), solid.exported]);
+  const cards = panels.map(([title, src, mesh]) => {
+    const caption = mesh
+      ? `${mesh.triangles.toLocaleString("en-US")} triangles<br>${mesh.non_manifold_edges.toLocaleString("en-US")} non-manifold edges`
+      : "Single view";
     return `<article><img src="${src}"><div><b>${title}</b><span>${caption}</span></div></article>`;
   });
   await page.setContent(`<!doctype html><meta charset="utf-8"><style>
     *{box-sizing:border-box}body{margin:0;font:24px "Segoe UI",sans-serif;background:#101b24}
-    main{display:grid;grid-template-columns:repeat(3,448px);gap:3px;width:max-content}
+    main{display:grid;grid-template-columns:repeat(${cards.length},448px);gap:3px;width:max-content}
     img{display:block;width:448px;height:448px;object-fit:contain;background:radial-gradient(#fff,#e9e9e9)}
     div{padding:21px 30px 26px;color:white}b{font-size:35px;letter-spacing:-.7px}
-    span{display:block;color:#cad6df;margin-top:3px}article:last-child b{color:#71edcc}
+    span{display:block;color:#cad6df;margin-top:5px;line-height:1.35}article:last-child b{color:#71edcc}
   </style><main>${cards.join("")}</main>`);
   await page.evaluate(() => Promise.all(Array.from(document.images, (img) => img.decode())));
   await page.locator("main").screenshot({ path: path.join(output, "bunny.png") });

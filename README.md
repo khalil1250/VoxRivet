@@ -4,9 +4,9 @@
 
 [Quick start](#quick-start) · [Generate a model](#generate-a-model) · [Visual benchmark](#visual-benchmark) · [Settings](docs/settings.md) · [MIT license](LICENSE)
 
-![The same bunny reconstructed with TRELLIS.2. UDF 512 leaves a fragmented surface with 3,027 non-manifold edges. Solid 512 gives a continuous surface with zero.](docs/media/bunny.png)
+![Bunny comparison from left to right. Input image, raw TRELLIS.2 mesh with 10,069,130 triangles, fragmented UDF 512 export with 26,354 triangles, and continuous Solid 512 export with 28,000 triangles.](docs/media/bunny.png)
 
-*One TRELLIS.2 reconstruction, two settings of ComfyUI's native remesher. Both Blender renders use the same camera, lighting and 28,000-triangle target. This bunny is one of the largest differences in the study.*
+The [raw bunny](docs/media/bunny-raw.png) shows the original TRELLIS.2 mesh before remeshing or simplification. UDF 512 and Solid 512 each start from that same mesh and target 28,000 triangles. All three Blender renders use the same camera and lighting. The raw render uses the decoded voxel colors and material values directly, while the exports use baked textures.
 
 ## Quick start
 
