@@ -8,6 +8,14 @@
 
 The [raw bunny](docs/media/bunny-raw.png) shows the original TRELLIS.2 mesh before remeshing or simplification. UDF 512 and Solid 512 each start from that same mesh and target 28,000 triangles. All three Blender renders use the same camera and lighting. The raw render uses the decoded voxel colors and material values directly, while the exports use baked textures.
 
+<p align="center">
+  <a href="docs/media/dragon-reference.png"><img src="docs/media/dragon-reference.png" width="36%" alt="Single reference image of a scaled dragon with spread wings and a curled tail"></a><a href="docs/media/dragon-turntable.gif"><img src="docs/media/dragon-turntable.gif" width="63%" alt="Rotating views of the Solid 512 dragon with textures and with bare geometry"></a>
+</p>
+
+![Dragon reference and two exports from the same TRELLIS.2 mesh. UDF 512 has 27,648 triangles and 272 non-manifold edges. Solid 512 has 27,998 triangles and no non-manifold edges.](docs/media/dragon-comparison.png)
+
+The dragon is a separate test, outside the 20-object benchmark. The rotation shows how the wings, horns and tail spines hold their shape without textures. The finer scales rely more on shading. Blender found two intersecting triangle pairs in the Solid 512 export.
+
 ## Quick start
 
 Try the [sample GLB](examples/bunny.glb) on **Windows, Linux or macOS**. This demo runs on the CPU and needs neither ComfyUI nor model weights.
